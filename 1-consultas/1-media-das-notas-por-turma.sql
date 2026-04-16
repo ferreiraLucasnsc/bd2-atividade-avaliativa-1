@@ -12,3 +12,11 @@ join matriculas m on n.matricula_id = m.id
 join turmas t on m.turma_id = t.id
 GROUP BY t.id
 ORDER BY AVG(n.nota) desc;
+
+-- versão professor
+
+select t.id, avg(n.nota)
+from turmas as t
+inner join matriculas m on m.turma_id = t.id
+inner join notas n on n.matricula_id = m.id
+GROUP BY t.id;
